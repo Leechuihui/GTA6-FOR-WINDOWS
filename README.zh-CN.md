@@ -25,8 +25,11 @@
 </p>
 
 <p align="center">
-  <a href="docs/preview.mp4"><img src="docs/screens/shot1.jpg" width="60%" alt="播放 10 秒预览"></a><br>
-  <em>点击播放 10 秒实录（960x600）</em>
+  <img src="docs/gameplay.gif" width="72%" alt="游戏画面动图">
+</p>
+
+<p align="center">
+  <em>游戏内实录</em> &middot; <a href="docs/preview.mp4">播放 10 秒视频（960x600）</a>
 </p>
 
 ---

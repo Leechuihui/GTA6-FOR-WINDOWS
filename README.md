@@ -25,8 +25,11 @@
 </p>
 
 <p align="center">
-  <a href="docs/preview.mp4"><img src="docs/screens/shot1.jpg" width="60%" alt="Play 10-second preview"></a><br>
-  <em>Click to play a 10-second 960x600 capture</em>
+  <img src="docs/gameplay.gif" width="72%" alt="Gameplay animation">
+</p>
+
+<p align="center">
+  <em>In-game capture</em> &middot; <a href="docs/preview.mp4">watch the 10-second 960x600 video</a>
 </p>
 
 ---
