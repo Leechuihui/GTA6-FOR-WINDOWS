@@ -21,7 +21,7 @@ param(
     [string]$Launcher = 'E:\gta\Grand Theft Auto VI\Launcher',
     [string]$CacheDir = "$PSScriptRoot\..\gta6-cache",
     [string]$DataDir  = "$PSScriptRoot\..\gta6-data",
-    [string]$Mode     = '2560x1600',
+    [string]$Mode     = '',   # empty = let the runtime pick; set your panel size e.g. 1920x1080
 
     [switch]$NoPin,
     [switch]$OnlyCache
@@ -76,7 +76,7 @@ $env:VICTORY_GAME_DIR  = $GameDir
 $env:VICTORY_CACHE_DIR = (Resolve-Path $CacheDir).Path
 $env:VICTORY_DATA_DIR  = (Resolve-Path $DataDir).Path
 $env:VICTORY_LOG       = 'info'
-$env:VICTORY_DISPLAY_MODE = $Mode
+if ($Mode) { $env:VICTORY_DISPLAY_MODE = $Mode }
 
 # measured wins
 $env:VICTORY_TEXTURE_SAME      = '1'
@@ -114,7 +114,8 @@ $outLog = Join-Path $logDir 'launch.out.log'
 $errLog = Join-Path $logDir 'launch.err.log'
 
 Write-Host ''
-Write-Host ("console={0}  mode={1}" -f $Console, $Mode) -ForegroundColor Cyan
+$modeText = if ($Mode) { $Mode } else { 'panel default' }
+Write-Host ("console={0}  mode={1}" -f $Console, $modeText) -ForegroundColor Cyan
 Write-Host 'First launch takes about 10 minutes; it is uploading ~24 GB of textures.'
 Write-Host 'Later launches take about 2 minutes.'
 Write-Host ''
@@ -204,3 +205,4 @@ if (-not $raised) {
 
 Write-Host ''
 Write-Host 'You can close this window; the game keeps running.' -ForegroundColor DarkGray
+

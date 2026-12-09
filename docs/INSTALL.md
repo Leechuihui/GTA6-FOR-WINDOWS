@@ -51,11 +51,11 @@ pwsh -File scripts\check-system.ps1
 Example output on a machine that passes:
 
 ```
-OS           Microsoft Windows NT 10.0.26300.0
+OS           Microsoft Windows NT 10.0.x
 AVX2         True
-GPU          AMD Radeon(TM) 8060S Graphics
-Driver       32.0.32015.7029
-Free disk    E: 342.4 GB
+GPU          <your GPU>
+Driver       <your driver version>
+Free disk    E: <free space> GB
 Verdict      PASS
 ```
 
@@ -330,13 +330,13 @@ measured difference between the lowest and highest preset is 10.3 vs 8.7 fps.
 | Loading takes > 10 min | No texture cache | Keep `VICTORY_CACHE_DIR`; do not wipe it |
 | Black screen persists | Still uploading | Wait; check the log for upload counts |
 | Then exits with `-1` | The title ended itself | Check `crashes.log` for the reason |
-| Resolution looks scaled | Wrong display mode | `VICTORY_DISPLAY_MODE=2560x1600` |
+| Resolution looks scaled | Wrong display mode | `VICTORY_DISPLAY_MODE=<panel native>` |
 | Stutter every few seconds | Memory pressure | Lower `VICTORY_CARD_BUFFERS_MB` |
 
 ### Resolution
 
 ```powershell
-$env:VICTORY_DISPLAY_MODE = '2560x1600'   # native panel size
+$env:VICTORY_DISPLAY_MODE = '<panel native>'   # e.g. 1920x1080, 2560x1440
 ```
 
 Setting it to the panel's native resolution gives the sharpest image and the
@@ -396,10 +396,11 @@ That combination almost always means the per-run pipeline cache (§7).
 | `VICTORY_CACHE_DIR` | Shader and pipeline caches | separate drive |
 | `VICTORY_DATA_DIR` | Saves and settings | separate drive |
 | `VICTORY_LOG` | Log level | `info` |
-| `VICTORY_DISPLAY_MODE` | Mode reported to the title | `2560x1600` |
+| `VICTORY_DISPLAY_MODE` | Mode reported to the title | your panel size |
 | `VICTORY_TEXTURE_SAME` | Skip redundant uploads | `1` (10.2→15.6 fps) |
 | `VICTORY_PIPELINE_WORKERS` | Pipeline compile threads | `16` |
 | `VICTORY_PIPELINE_BOOK` | Record pipelines for `warm` | `1` once |
 | `VICTORY_TEXTURE_NO_WAIT` | Do not wait for VRAM to settle | `1` |
 | `VICTORY_PROCESS_PRIORITY` | Process priority | `high` |
 | `VICTORY_SKIP_CPU_CHECK` | Bypass AVX2 check | do not set |
+

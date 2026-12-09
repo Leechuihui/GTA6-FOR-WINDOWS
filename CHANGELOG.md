@@ -29,8 +29,7 @@ First public release of the installation guide.
 - `scripts/start-game.ps1` — clears the run-local pipeline cache, pins the
   graphics settings the title rewrites on exit, launches, and raises the game
   window. Verified end to end.
-- `assets/settings.xml` — graphics preset tuned on Ryzen AI MAX+ 395 at
-  2560×1600.
+- `assets/settings.xml` — graphics preset tuned at the panel's native resolution.
 - Screenshots and a 10-second `docs/preview.mp4` capture.
 
 ### Documented
@@ -54,11 +53,12 @@ First public release of the installation guide.
 
 ### Notes
 
-- Measured on one machine: AMD Ryzen AI MAX+ 395, Radeon 8060S (RDNA 3.5,
-  driver 32.0.32015.7029), 111.6 GB unified memory, Windows 11 Pro build
-  26300, `victory` 0.1.0.
+- Measured on a single machine with `victory` 0.1.0. The hardware specifics are
+  deliberately omitted; the numbers are an order of magnitude, not a promise.
 - The guide states plainly that 8.7 fps is not a perfect port, so the
   performance section cannot be read as a guarantee.
 
 [Unreleased]: https://github.com/Leechuihui/GTA6-FOR-WINDOWS/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/Leechuihui/GTA6-FOR-WINDOWS/releases/tag/v1.0.0
+
+

@@ -37,16 +37,10 @@ A complete, tested installation procedure for running the **Xbox Series build of
 
 `victory` is a **translation layer**, not an emulator and not cloud gaming. It maps the Xbox executable, rebinds its imports, translates DX12 calls and shaders (AMD gfx10 → DXIL), and provides HLE for audio, filesystem and networking. The game then drives **your own GPU** through native DirectX 12. Nothing is streamed from a server.
 
-Verified on:
-
-```
-CPU      AMD Ryzen AI MAX+ 395 (16C/32T, AVX2 + AVX-512)
-GPU      AMD Radeon 8060S (RDNA 3.5), driver 32.0.32015.7029
-RAM      111.6 GB unified
-Display  2560x1600 @ 130 Hz
-OS       Windows 11 Pro, Build 26300
-Runtime  victory 0.1.0
-```
+The figures in this guide were measured on a single machine and should be
+read as an order of magnitude, not a promise. See
+[Measured performance](#measured-performance) for the numbers and
+[What it does not do](#what-it-does-not-do) for the limits.
 
 ---
 
@@ -155,7 +149,7 @@ Full step-by-step with troubleshooting: **[docs/INSTALL.md](docs/INSTALL.md)**
 | In-world fps (after tuning) | **15.6 fps** |
 | Draws per frame | 3,300+ |
 | Load time | 2 min warmed / 10 min cold |
-| Resolution | 2560x1600 native |
+| Resolution | Panel native |
 
 ### Where the time actually goes
 
@@ -276,3 +270,5 @@ See [SECURITY.md](SECURITY.md) for the policy on reporting issues.
 MIT licensed · Not affiliated with Rockstar Games or Take-Two Interactive
 
 </div>
+
+

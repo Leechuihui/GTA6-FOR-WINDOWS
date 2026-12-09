@@ -51,11 +51,11 @@ pwsh -File scripts\check-system.ps1
 在合格机器上的输出示例：
 
 ```
-OS           Microsoft Windows NT 10.0.26300.0
+OS           Microsoft Windows NT 10.0.x
 AVX2         True
-GPU          AMD Radeon(TM) 8060S Graphics
-Driver       32.0.32015.7029
-Free disk    E: 342.4 GB
+GPU          <你的显卡>
+Driver       <你的驱动版本>
+Free disk    E: <剩余空间> GB
 Verdict      PASS
 ```
 
@@ -307,13 +307,13 @@ Copy-Item assets\settings.xml `
 | 加载超过 10 分钟 | 无纹理缓存 | 保留 `VICTORY_CACHE_DIR`，别清空 |
 | 黑屏持续 | 仍在上传 | 等待；看日志里的上传计数 |
 | 随后以 `-1` 退出 | 标题自行结束 | 查 `crashes.log` 找原因 |
-| 画面像是被缩放 | 显示模式不对 | `VICTORY_DISPLAY_MODE=2560x1600` |
+| 画面像是被缩放 | 显示模式不对 | `VICTORY_DISPLAY_MODE=<面板原生>` |
 | 每隔几秒卡顿 | 内存压力 | 调低 `VICTORY_CARD_BUFFERS_MB` |
 
 ### 分辨率
 
 ```powershell
-$env:VICTORY_DISPLAY_MODE = '2560x1600'   # 面板原生尺寸
+$env:VICTORY_DISPLAY_MODE = '<面板原生>'   # 如 1920x1080、2560x1440
 ```
 
 设成面板原生分辨率，画面最锐利、拷贝量最小。宿主实际无法呈现的模式会导致标题请求一个做不到的模式，所以优先用面板自己的尺寸。
@@ -369,10 +369,11 @@ host GPU failure: host GPU device removed after 1 submissions sent ahead
 | `VICTORY_CACHE_DIR` | 着色器与管线缓存 | 独立硬盘 |
 | `VICTORY_DATA_DIR` | 存档与设置 | 独立硬盘 |
 | `VICTORY_LOG` | 日志级别 | `info` |
-| `VICTORY_DISPLAY_MODE` | 报告给标题的模式 | `2560x1600` |
+| `VICTORY_DISPLAY_MODE` | 报告给标题的模式 | 你的面板尺寸 |
 | `VICTORY_TEXTURE_SAME` | 跳过重复上传 | `1`（10.2→15.6 fps） |
 | `VICTORY_PIPELINE_WORKERS` | 管线编译线程 | `16` |
 | `VICTORY_PIPELINE_BOOK` | 为 `warm` 记录管线 | 一次性设 `1` |
 | `VICTORY_TEXTURE_NO_WAIT` | 不等显存稳定 | `1` |
 | `VICTORY_PROCESS_PRIORITY` | 进程优先级 | `high` |
 | `VICTORY_SKIP_CPU_CHECK` | 绕过 AVX2 检查 | 不要设 |
+
