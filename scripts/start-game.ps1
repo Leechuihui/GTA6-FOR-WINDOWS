@@ -19,6 +19,9 @@ param(
 
     [string]$GameDir  = 'E:\gta\Grand Theft Auto VI\Game',
     [string]$Launcher = 'E:\gta\Grand Theft Auto VI\Launcher',
+    # IMPORTANT: point these at the directories that already hold your saves.
+    # A fresh directory makes the game behave like a clean install — no
+    # profile, no progress. The script warns below if it finds no saves.
     [string]$CacheDir = "$PSScriptRoot\..\gta6-cache",
     [string]$DataDir  = "$PSScriptRoot\..\gta6-data",
     [string]$Mode     = '',   # empty = let the runtime pick; set your panel size e.g. 1920x1080
@@ -36,8 +39,37 @@ $GameExe = Join-Path $GameDir 'game_scarlett_master.exe'
 if (-not (Test-Path $GameExe))  { Write-Host "game exe not found: $GameExe" -ForegroundColor Red; exit 1 }
 if (-not (Test-Path $Exe))      { Write-Host "launcher not found: $Exe" -ForegroundColor Red; exit 1 }
 
+$dataExisted = Test-Path $DataDir
 foreach ($d in $CacheDir, $DataDir) {
     if (-not (Test-Path $d)) { New-Item -ItemType Directory -Path $d -Force | Out-Null }
+}
+
+# ---------------- save sanity check ----------------
+# An empty or brand-new data directory makes the game start as a clean
+# install: no profile to pick, no progress. That is a data path problem, not
+# a bug in the game, so say so before launching rather than after.
+$saveRoot = Get-ChildItem $DataDir -Recurse -Directory -Filter 'saves' -EA SilentlyContinue |
+            Select-Object -First 1
+$saveCount = 0
+if ($saveRoot) {
+    $saveCount = @(Get-ChildItem $saveRoot.FullName -Recurse -File -EA SilentlyContinue).Count
+}
+
+if (-not $dataExisted) {
+    Write-Host ''
+    Write-Host 'WARNING: the data directory did not exist and was just created:' -ForegroundColor Yellow
+    Write-Host ("  " + $DataDir) -ForegroundColor Yellow
+    Write-Host 'The game will start as a clean install with no profile.' -ForegroundColor Yellow
+    Write-Host 'If you already have saves, point -DataDir at them instead.' -ForegroundColor Yellow
+    Write-Host ''
+} elseif ($saveCount -eq 0) {
+    Write-Host ''
+    Write-Host 'WARNING: no save files found under the data directory:' -ForegroundColor Yellow
+    Write-Host ("  " + $DataDir) -ForegroundColor Yellow
+    Write-Host 'The game will start as a clean install with no profile.' -ForegroundColor Yellow
+    Write-Host ''
+} else {
+    Write-Host ("saves found: {0} files under {1}" -f $saveCount, $saveRoot.FullName) -ForegroundColor DarkGray
 }
 
 # ---------------- 1. clear the volatile pipeline cache ----------------
