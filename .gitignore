@@ -1,0 +1,17 @@
+# caches and game data must never be committed
+gta6-cache/
+gta6-data/
+gta6-logs/
+
+# stray logs
+*.log
+
+# OS noise
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# editor
+.vscode/
+.idea/
+*.swp

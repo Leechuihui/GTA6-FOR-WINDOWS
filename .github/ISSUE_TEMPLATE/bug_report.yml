@@ -1,0 +1,86 @@
+name: Bug report
+description: Report a startup or installation problem
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report. A report with logs is usually
+        fixable in one round; a report that only says "it doesn't work" cannot
+        be acted on.
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before submitting
+      options:
+        - label: I cleared the run-local pipeline cache before this attempt
+          required: true
+        - label: I checked the troubleshooting table in docs/INSTALL.md
+          required: true
+        - label: This is not a request for game files or download mirrors
+          required: true
+
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Hardware check output
+      description: |
+        Paste the output of `pwsh -File scripts\check-system.ps1`
+      render: text
+      placeholder: |
+        OK  OS             Microsoft Windows NT 10.0.x
+        OK  AVX2           supported
+            GPU            ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: command
+    attributes:
+      label: Exact command you ran
+      render: powershell
+      placeholder: |
+        pwsh -File scripts\start-game.ps1
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what happened
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log lines around the failure
+      description: |
+        From `launch.err.log`. Include the lines just before and after the
+        point it stopped. Do not paste the whole file.
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: crashes
+    attributes:
+      label: crashes.log content
+      description: |
+        If `<VICTORY_DATA_DIR>\<title-id>\crashes.log` exists, paste the last
+        10 entries. This is the fastest way to identify a stale cache versus
+        a real GPU limitation.
+      render: text
+    validations:
+      required: false
+
+  - type: input
+    id: version
+    attributes:
+      label: Runtime version
+      description: Output of `victory-3d-rtx-pareto-residency.exe --version`
+      placeholder: "victory 0.1.0"
+    validations:
+      required: false

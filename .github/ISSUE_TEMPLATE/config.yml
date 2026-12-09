@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Upstream runtime bug
+    url: https://github.com/codec-d/cool_fox
+    about: Bugs in the victory runtime itself belong upstream, not here.
+  - name: Private security report
+    url: https://github.com/Leechuihui/GTA6-FOR-WINDOWS/security/advisories/new
+    about: Do not open a public issue for a security problem.

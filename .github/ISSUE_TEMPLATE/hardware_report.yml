@@ -1,0 +1,68 @@
+name: Hardware report
+description: Share results from hardware other than the test machine
+title: "[Hardware] "
+labels: ["hardware-data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The guide's numbers come from one machine. Data from other hardware is
+        the most valuable contribution this repo can receive — it turns a
+        single anecdote into a range.
+
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Hardware check output
+      description: Paste the output of `pwsh -File scripts\check-system.ps1`
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: numbers
+    attributes:
+      label: Your numbers
+      description: |
+        The frame line from `launch.err.log` is enough. It contains fps,
+        milliseconds, GPU time, copy volume and dropped draws all at once.
+      render: text
+      placeholder: |
+        12.0 fps, 83.5 ms/frame (45.5 preparing: copies 19.6 ms 137.4 MB,
+        textures 2.8 ms 23.4 MB; 31.4 on the GPU; 16.6 copying back 66.7 MB),
+        3342 draws/frame, dropped 911 without a host pipeline
+    validations:
+      required: true
+
+  - type: dropdown
+    id: boot
+    attributes:
+      label: Did the game start reliably?
+      options:
+        - Every launch worked
+        - Most launches worked
+        - About half
+        - Most launches needed a cache clear first
+        - Never got it running
+    validations:
+      required: true
+
+  - type: dropdown
+    id: settings
+    attributes:
+      label: Which graphics preset did you measure with?
+      options:
+        - Highest (graphicsQualityPreset 2.0)
+        - Lowest (graphicsQualityPreset 0)
+        - Other
+      default: 0
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else worth recording
+      description: |
+        Loading time, which settings helped, anything the guide gets wrong for
+        your hardware.
+    validations:
+      required: false

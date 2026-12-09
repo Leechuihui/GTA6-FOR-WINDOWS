@@ -1,0 +1,117 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scripts:
+    name: PowerShell parses
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Parse every PowerShell file
+        shell: pwsh
+        run: |
+          $failed = 0
+          Get-ChildItem -Recurse -Filter *.ps1 | ForEach-Object {
+            $errs = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile(
+              $_.FullName, [ref]$null, [ref]$errs)
+            if ($errs.Count) {
+              Write-Host "FAIL $($_.Name)"
+              $errs | ForEach-Object { Write-Host "  $($_.Message)" }
+              $failed = 1
+            } else {
+              Write-Host "ok   $($_.Name)"
+            }
+          }
+          if ($failed) { exit 1 }
+
+  files:
+    name: Referenced files exist
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Every local link in the docs resolves
+        run: |
+          fail=0
+          for md in README.md README.zh-CN.md docs/INSTALL.md docs/INSTALL.zh-CN.md \
+                    CONTRIBUTING.md CONTRIBUTING.zh-CN.md CHANGELOG.md SECURITY.md; do
+            [ -f "$md" ] || { echo "missing $md"; fail=1; continue; }
+            # pull relative markdown links and check each target
+            grep -oP '\]\(\K[^)#][^)]*(?=\))' "$md" | while read -r link; do
+              case "$link" in
+                http*|mailto:*) continue ;;
+              esac
+              target="$(dirname "$md")/${link%%#*}"
+              if [ ! -e "$target" ]; then
+                echo "broken link in $md -> $link"
+              fi
+            done
+          done
+
+      - name: Scripts and assets present
+        run: |
+          for f in scripts/check-system.ps1 scripts/start-game.ps1 \
+                   assets/settings.xml LICENSE .gitignore \
+                   docs/screens/shot1.jpg docs/preview.mp4; do
+            [ -e "$f" ] || { echo "missing $f"; exit 1; }
+          done
+
+  bilingual:
+    name: Language versions stay in step
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: README section counts match
+        run: |
+          a=$(grep -c '^## ' README.md || true)
+          b=$(grep -c '^## ' README.zh-CN.md || true)
+          echo "README.md sections: $a"
+          echo "README.zh-CN.md sections: $b"
+          if [ "$a" != "$b" ]; then
+            echo "section counts differ; both versions must mirror each other"
+            exit 1
+          fi
+
+      - name: Each README links to the other
+        run: |
+          grep -q 'README.zh-CN.md' README.md
+          grep -q 'README.md' README.zh-CN.md
+          echo "language switchers present"
+
+      - name: INSTALL section counts match
+        run: |
+          a=$(grep -c '^## ' docs/INSTALL.md || true)
+          b=$(grep -c '^## ' docs/INSTALL.zh-CN.md || true)
+          echo "INSTALL.md sections: $a"
+          echo "INSTALL.zh-CN.md sections: $b"
+          if [ "$a" != "$b" ]; then
+            echo "section counts differ"
+            exit 1
+          fi
+
+  secrets:
+    name: No credentials committed
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Scan for token-shaped strings
+        run: |
+          if grep -rInE '(gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16})' \
+               --include='*.md' --include='*.ps1' --include='*.yml' --include='*.xml' .; then
+            echo "possible credential found"
+            exit 1
+          fi
+          echo "clean"

@@ -1,0 +1,53 @@
+name: Documentation fix
+description: Something in the guide is wrong, unclear, or out of date
+title: "[Docs] "
+labels: ["documentation"]
+body:
+  - type: dropdown
+    id: file
+    attributes:
+      label: Which file?
+      options:
+        - README.md (English)
+        - README.zh-CN.md (中文)
+        - docs/INSTALL.md (English)
+        - docs/INSTALL.zh-CN.md (中文)
+        - CHANGELOG.md
+        - Another file
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem?
+      options:
+        - A command does not work as written
+        - A number or claim is wrong
+        - The two language versions disagree
+        - Unclear wording
+        - Missing information
+        - Broken link
+    validations:
+      required: true
+
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What the guide says
+      description: Quote the exact text or command
+    validations:
+      required: true
+
+  - type: textarea
+    id: right
+    attributes:
+      label: What it should say
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        If you are fixing this yourself, please change both language versions
+        in the same PR — see [CONTRIBUTING.md](../CONTRIBUTING.md).
